@@ -1,8 +1,9 @@
 /* Recent news data — edit this file to add/update items (newest first).
    "year" drives the filter chips and collapsible groups; "text" may contain inline HTML links.
    "tag" renders as a colored chip; valid tags: paper, talk, conference, pc, service, award,
-   internship, milestone, media (see NEWS_TAGS in render.js / .ntag- styles in style.css). */
+   internship, milestone, media, project (see NEWS_TAGS in render.js / .ntag- styles in style.css). */
 const NEWS_DATA = [
+  { "date": "Nov 2026", "year": 2026, "tag": "project",    "text": "Developed and launched <a href=\"https://offline-tex-editor.github.io/\">Offline TeX Editor</a>, an open-source LaTeX editor that runs fully offline in your browser. Install with <code>pip install offline-tex-editor</code>. See all my <a href=\"projects.html\">projects</a>." },
   { "date": "Jun 2026", "year": 2026, "tag": "pc",         "text": "Invited to serve on the Program Committee of the USENIX Security Symposium 2027!" },
   { "date": "Jun 2026", "year": 2026, "tag": "conference", "text": "Accepted to the <a href=\"https://aisummit.acm.org/\">ACM AI Summit</a> Doctoral Consortium 2026 in Atlanta, Georgia!" },
   { "date": "May 2026", "year": 2026, "tag": "internship", "text": "Returned to Amazon Web Services (AWS) as an Applied Scientist Intern for Summer '26, this time in New York!" },
