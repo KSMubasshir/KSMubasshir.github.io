@@ -373,6 +373,45 @@
     }
   }
 
+  /* ---------- Projects page ---------- */
+  if (typeof PROJECTS_DATA !== 'undefined') {
+    const projEl = document.getElementById('projects-list');
+    if (projEl) {
+      const COPY_ICON = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+      projEl.innerHTML = PROJECTS_DATA.map((p) =>
+        '<article class="proj-card">' +
+          (p.image ? '<a class="proj-shot" href="' + ((p.links && p.links[0]) ? p.links[0].url : p.image) + '">' +
+            '<img src="' + p.image + '" alt="Screenshot of ' + p.name + '" loading="lazy"></a>' : '') +
+          '<div class="proj-body">' +
+            '<div class="proj-head">' +
+              '<h2 class="proj-name">' + p.name + '</h2>' +
+              '<div class="proj-meta">' +
+                (p.status ? '<span class="proj-status">' + p.status + '</span>' : '') +
+                (p.version ? '<span class="proj-ver">' + p.version + '</span>' : '') +
+                (p.year ? '<span class="proj-ver">' + p.year + '</span>' : '') +
+              '</div>' +
+            '</div>' +
+            (p.tagline ? '<p class="proj-tagline">' + p.tagline + '</p>' : '') +
+            (p.description ? '<p class="proj-desc">' + p.description + '</p>' : '') +
+            (p.install ? '<div class="proj-install"><code>' + p.install + '</code>' +
+              '<button type="button" class="proj-copy" data-copy="' + p.install + '" aria-label="Copy install command">' + COPY_ICON + '<span>Copy</span></button></div>' : '') +
+            (p.tags && p.tags.length ? '<div class="proj-tags">' + p.tags.map((t) => '<span>' + t + '</span>').join('') + '</div>' : '') +
+            (p.links && p.links.length ? '<div class="res proj-links">' + p.links.map((l) => '<a href="' + l.url + '">' + l.label + '</a>').join('') + '</div>' : '') +
+          '</div>' +
+        '</article>'
+      ).join('');
+      projEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.proj-copy');
+        if (!btn) return;
+        const label = btn.querySelector('span');
+        const done = () => { label.textContent = 'Copied'; setTimeout(() => { label.textContent = 'Copy'; }, 1500); };
+        try {
+          navigator.clipboard.writeText(btn.dataset.copy).then(done, () => {});
+        } catch (err) { /* clipboard unavailable */ }
+      });
+    }
+  }
+
   /* ---------- Publications ---------- */
   const pubList = document.getElementById('pub-list');
   if (!pubList || typeof PUBLICATIONS_DATA === 'undefined') return;
@@ -482,45 +521,6 @@
       renderPapers();
     });
   });
-
-  /* ---------- Projects page ---------- */
-  if (typeof PROJECTS_DATA !== 'undefined') {
-    const projEl = document.getElementById('projects-list');
-    if (projEl) {
-      const COPY_ICON = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
-      projEl.innerHTML = PROJECTS_DATA.map((p) =>
-        '<article class="proj-card">' +
-          (p.image ? '<a class="proj-shot" href="' + ((p.links && p.links[0]) ? p.links[0].url : p.image) + '">' +
-            '<img src="' + p.image + '" alt="Screenshot of ' + p.name + '" loading="lazy"></a>' : '') +
-          '<div class="proj-body">' +
-            '<div class="proj-head">' +
-              '<h2 class="proj-name">' + p.name + '</h2>' +
-              '<div class="proj-meta">' +
-                (p.status ? '<span class="proj-status">' + p.status + '</span>' : '') +
-                (p.version ? '<span class="proj-ver">' + p.version + '</span>' : '') +
-                (p.year ? '<span class="proj-ver">' + p.year + '</span>' : '') +
-              '</div>' +
-            '</div>' +
-            (p.tagline ? '<p class="proj-tagline">' + p.tagline + '</p>' : '') +
-            (p.description ? '<p class="proj-desc">' + p.description + '</p>' : '') +
-            (p.install ? '<div class="proj-install"><code>' + p.install + '</code>' +
-              '<button type="button" class="proj-copy" data-copy="' + p.install + '" aria-label="Copy install command">' + COPY_ICON + '<span>Copy</span></button></div>' : '') +
-            (p.tags && p.tags.length ? '<div class="proj-tags">' + p.tags.map((t) => '<span>' + t + '</span>').join('') + '</div>' : '') +
-            (p.links && p.links.length ? '<div class="res proj-links">' + p.links.map((l) => '<a href="' + l.url + '">' + l.label + '</a>').join('') + '</div>' : '') +
-          '</div>' +
-        '</article>'
-      ).join('');
-      projEl.addEventListener('click', (e) => {
-        const btn = e.target.closest('.proj-copy');
-        if (!btn) return;
-        const label = btn.querySelector('span');
-        const done = () => { label.textContent = 'Copied'; setTimeout(() => { label.textContent = 'Copy'; }, 1500); };
-        try {
-          navigator.clipboard.writeText(btn.dataset.copy).then(done, () => {});
-        } catch (err) { /* clipboard unavailable */ }
-      });
-    }
-  }
 
   renderPapers();
 })();
