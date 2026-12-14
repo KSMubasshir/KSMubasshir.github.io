@@ -9,7 +9,7 @@ const PROJECTS_DATA = [
     "description": "Edit, recompile with <code>latexmk</code>, and preview the PDF side by side with two-way SyncTeX — fully offline, with no accounts and no cloud. Includes autocompletion for labels, citations and commands, project-wide search and replace, a document outline, plain-language compile-error hints, a word-level diff between compiles, and a built-in Git panel with one-click sync to GitHub.",
     "status": "Released",
     "year": "2026",
-    "version": "v0.2.3",
+    "version": "v0.5.0",
     "tags": ["Python", "LaTeX", "Open source", "MIT License"],
     "install": "pip install offline-tex-editor",
     "image": "https://offline-tex-editor.github.io/assets/welcome.jpg?v=ffc64138b8",
