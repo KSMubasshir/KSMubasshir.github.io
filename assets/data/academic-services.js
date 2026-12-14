@@ -5,7 +5,7 @@ const SERVICES_DATA = [
     "role": "Program Committee Member",
     "items": [
       { "name": "USENIX Security Symposium (USENIX-Sec)", "years": "2027" },
-      { "name": "IEEE/IFIP International Conference on Dependable Systems and Networks (DSN)", "years": "2027" },
+      { "name": "IEEE International Conference on Dependable Systems and Networks (DSN)", "years": "2027" },
       { "name": "International Symposium on Research in Attacks, Intrusions and Defenses (RAID)", "years": "2026" },
       { "name": "NextG Networks Cryptography and Security (NextG-Sec), a workshop co-located with ACNS", "years": "2026" }
     ]
