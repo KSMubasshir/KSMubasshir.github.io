@@ -12,7 +12,7 @@ const PROJECTS_DATA = [
     "version": "v0.2.3",
     "tags": ["Python", "LaTeX", "Open source", "MIT License"],
     "install": "pip install offline-tex-editor",
-    "image": "https://offline-tex-editor.github.io/assets/editor.jpg",
+    "image": "https://offline-tex-editor.github.io/assets/welcome.jpg?v=ffc64138b8",
     "links": [
       { "label": "Website", "url": "https://offline-tex-editor.github.io/" },
       { "label": "GitHub", "url": "https://github.com/offline-tex-editor/offline-tex-editor" },
