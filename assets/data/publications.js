@@ -3,9 +3,7 @@
    "abstract": optional; when present, a collapsible "Abstract" dropdown is shown.
    "authors"/"venue" may contain inline HTML (e.g. the .me highlight span). */
 const PUBLICATIONS_DATA = {
-  "stats": [
-    { "num": "9", "lbl": "Papers" }
-  ],
+  "stats": [],
   "papers": [
     {
       "title": "Does the LLM Earn Its Place? Benchmark Validity and a Deployable Cascade for LLM-Based CVE Triage",
