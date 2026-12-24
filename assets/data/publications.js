@@ -4,9 +4,37 @@
    "authors"/"venue" may contain inline HTML (e.g. the .me highlight span). */
 const PUBLICATIONS_DATA = {
   "stats": [
-    { "num": "8", "lbl": "Papers" }
+    { "num": "9", "lbl": "Papers" }
   ],
   "papers": [
+    {
+      "title": "Does the LLM Earn Its Place? Benchmark Validity and a Deployable Cascade for LLM-Based CVE Triage",
+      "url": "https://arxiv.org/pdf/2612.29935",
+      "authors": "<span class=\"me\">Kazi Samin Mubasshir</span>, Stanislava Soro, Yi Fan",
+      "venue": "3rd Workshop on AI for Cyber Threat Intelligence (<a href=\"https://waiti-workshop.github.io/\">WAITI</a>), co-located with ACSAC, 2026",
+      "badges": [
+        {
+          "type": "type",
+          "label": "Workshop"
+        }
+      ],
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/pdf/2612.29935"
+        },
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2612.29935"
+        }
+      ],
+      "abstract": "Newly disclosed CVEs must be triaged quickly into vulnerability classes such as remote code execution (RCE), server-side request forgery (SSRF), and XML external entity (XXE) injection, which attackers often chain into cloud credential theft. Evaluations of LLM-based triage tend to overlook two things: a strong lexical baseline and a signal for when to escalate to a human analyst. This paper proposes a cascade that calls the LLM only when a regular expression does not already name the class, reaching 0.963 accuracy on a pool of 1,446 CVEs while sending only 7.3% of entries to the model. It also introduces a codebook-based annotation method that constrains classification to explicit rules, and compares three selective-prediction signals, finding that label agreement across repeated runs is the best-calibrated escalation signal.",
+      "year": 2026,
+      "topics": [
+        "Cyber Threat Intelligence",
+        "Vulnerability Management"
+      ]
+    },
     {
       "title": "VWAttacker: A Systematic Security Testing Framework for Voice over WiFi User Equipments",
       "url": "https://arxiv.org/pdf/2508.01469",

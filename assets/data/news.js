@@ -3,6 +3,7 @@
    "tag" renders as a colored chip; valid tags: paper, talk, conference, pc, service, award,
    internship, milestone, media, project (see NEWS_TAGS in render.js / .ntag- styles in style.css). */
 const NEWS_DATA = [
+  { "date": "Dec 2026", "year": 2026, "tag": "paper",      "text": "Our paper from my Summer '25 AWS Applied Scientist internship, <a href=\"https://arxiv.org/abs/2612.29935\">Does the LLM Earn Its Place? Benchmark Validity and a Deployable Cascade for LLM-Based CVE Triage</a>, was accepted at the Workshop on AI for Cyber Threat Intelligence (<a href=\"https://waiti-workshop.github.io/\">WAITI</a>) 2026, co-located with ACSAC 2026!" },
   { "date": "Dec 2026", "year": 2026, "tag": "pc",         "text": "Invited to serve on the Program Committee of the 57th Annual IEEE International Conference on Dependable Systems and Networks (DSN) 2027!" },
   { "date": "Nov 2026", "year": 2026, "tag": "project",    "text": "Developed and launched <a href=\"https://offline-tex-editor.github.io/\">Offline TeX Editor</a>, an open-source LaTeX editor that runs fully offline in your browser." },
   { "date": "Jun 2026", "year": 2026, "tag": "pc",         "text": "Invited to serve on the Program Committee of the USENIX Security Symposium 2027!" },
